@@ -85,11 +85,16 @@ export const CompaniesProvider = ({ children }) => {
   const fetchCompanies = async () => {
     dispatch({ type: 'SET_LOADING', payload: true });
     try {
-      // Use environment variable for API URL or fallback to localhost
-      const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
+      // Use Netlify functions in production, localhost in development
+      const isProduction = process.env.NODE_ENV === 'production';
+      const API_BASE_URL = isProduction 
+        ? '/.netlify/functions' 
+        : (process.env.REACT_APP_API_URL || 'http://localhost:3001');
+      
       const response = await axios.get(`${API_BASE_URL}/companies`);
       dispatch({ type: 'SET_COMPANIES', payload: response.data });
     } catch (error) {
+      console.error('Error fetching companies:', error);
       dispatch({ type: 'SET_ERROR', payload: 'Failed to fetch companies' });
     }
   };

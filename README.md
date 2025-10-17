@@ -83,10 +83,23 @@ src/
 
 ## API Endpoints
 
-The application uses a mock API server with the following endpoints:
+The application uses Netlify Functions for serverless API endpoints:
 
+### Production (Netlify Functions)
+- `GET /.netlify/functions/companies` - Fetch all companies with filtering support
+- `GET /.netlify/functions/company/:id` - Fetch a specific company
+
+### Development (JSON Server)
 - `GET /companies` - Fetch all companies
 - `GET /companies/:id` - Fetch a specific company
+
+### Query Parameters for Companies Endpoint
+- `search` - Search by company name or description
+- `industry` - Filter by industry
+- `size` - Filter by company size
+- `location` - Filter by location
+- `sortBy` - Sort by field (name, founded, industry, size)
+- `sortOrder` - Sort order (asc, desc)
 
 ## Features in Detail
 
