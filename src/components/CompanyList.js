@@ -8,8 +8,7 @@ import {
   Alert,
   Pagination,
   Paper,
-  Button,
-  Stack
+  Button
 } from '@mui/material';
 import { Refresh as RefreshIcon } from '@mui/icons-material';
 import { useCompanies } from '../context/CompaniesContext';

@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useReducer, useEffect } from 'react';
+import React, { createContext, useContext, useReducer, useEffect, useCallback } from 'react';
 import axios from 'axios';
 
 const CompaniesContext = createContext();
@@ -100,7 +100,7 @@ export const CompaniesProvider = ({ children }) => {
   };
 
   // Filter and sort companies
-  const filterCompanies = () => {
+  const filterCompanies = useCallback(() => {
     let filtered = [...state.companies];
 
     // Apply search filter
@@ -146,7 +146,7 @@ export const CompaniesProvider = ({ children }) => {
     });
 
     dispatch({ type: 'SET_FILTERED_COMPANIES', payload: filtered });
-  };
+  }, [state.companies, state.filters]);
 
   // Update filter
   const updateFilter = (filterType, value) => {
@@ -185,7 +185,7 @@ export const CompaniesProvider = ({ children }) => {
 
   useEffect(() => {
     filterCompanies();
-  }, [state.filters, state.companies]);
+  }, [state.filters, state.companies, filterCompanies]);
 
   const value = {
     ...state,
